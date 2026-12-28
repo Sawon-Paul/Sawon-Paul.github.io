@@ -1,0 +1,31 @@
+{
+  "name": "sawon-paul-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/check.mjs"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.50.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.8"
+  }
+}

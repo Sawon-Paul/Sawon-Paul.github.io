@@ -1,0 +1,8 @@
+node_modules
+dist
+*.docx
+.env*
+.DS_Store
+desktop.ini
+tests/out
+github-profile
