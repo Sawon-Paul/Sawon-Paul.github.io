@@ -54,7 +54,7 @@ export const more: { name: string; text: string; tech: string; href: string }[] 
   { name: 'VERMA', text: 'Checks road-damage detections against dashcam video, motion sensors and GPS using a two-phase language-model verifier.', tech: 'Python, YOLO, Qwen2.5-VL', href: `${github}/Perception-LLM-Analysis` },
   { name: 'ConnectHub', text: 'Social feed and messenger with peer-to-peer audio and video calls.', tech: 'Next.js, Supabase, WebRTC', href: `${github}/social-messenger` },
   { name: 'JogaJog', text: 'Messaging app with accounts, email verification and profiles.', tech: 'Next.js, TypeScript', href: 'https://joga-jog.vercel.app' },
-  { name: 'Pothole detector', text: 'Finds potholes in live webcam or recorded road video.', tech: 'Python, YOLOv8, OpenCV', href: `${github}/Potholes` },
+  { name: 'Pothole detector', text: 'Finds potholes in live webcam or recorded road video.', tech: 'Python, YOLO, OpenCV', href: `${github}/Potholes` },
   { name: 'Virtual Canvas', text: 'Draw in the air: a webcam follows your hand and paints.', tech: 'Python, MediaPipe, OpenCV', href: `${github}/VirtualCanvas` },
   { name: 'Potato disease classifier', text: 'Sorts leaf photos into early blight, late blight or healthy, served through an API.', tech: 'Python, TensorFlow', href: `${github}/Potato-Disease-Classification-using-Deep-learning` },
 ]
