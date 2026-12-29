@@ -68,10 +68,10 @@ export const pipeline = [
 
 export const skills = [
   { area: 'Web', items: 'React, Next.js, TypeScript, JavaScript, Tailwind CSS, Django, REST APIs, Server Actions' },
-  { area: 'AI and vision', items: 'PyTorch, TensorFlow, YOLO, OpenCV, CNNs, pose estimation, object tracking, trajectory prediction' },
+  { area: 'AI and vision', items: 'PyTorch, TensorFlow, YOLO, OpenCV, CNNs, Pose estimation, Object tracking, Trajectory prediction' },
   { area: 'Languages', items: 'Python, C++, C, Java, SQL' },
-  { area: 'Data and tools', items: 'Supabase, PostgreSQL, relational database design, Git, Jupyter' },
-  { area: 'SEO', items: 'On-page SEO, Search Console, Analytics 4, structured data, Core Web Vitals' },
+  { area: 'Data and tools', items: 'Supabase, PostgreSQL, Relational database design, Git, Jupyter' },
+  { area: 'SEO', items: 'On-page SEO, Search Console, Analytics 4, Structured data, Core Web Vitals' },
   { area: 'Networking and design', items: 'Cisco Packet Tracer, OSPF, BGP, VLANs, Photoshop, Illustrator, Premiere Pro' },
 ]
 

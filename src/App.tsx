@@ -83,7 +83,7 @@ export function App() {
       <a className="skip" href="#main">Skip to content</a>
       <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <header className="top wrap">
-        <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       </header>
       <main id="main">
         <section className="hero">
@@ -101,6 +101,17 @@ export function App() {
           {featured.map((p, i) => <Work key={p.name} p={p} index={i} />)}
         </section>
 
+        <section id="skills" className="skills">
+          <div className="wrap">
+            <Reveal><h2>Skills</h2></Reveal>
+            <ul className="skill-grid">
+              {skills.map((s, i) => (
+                <li key={s.area}><Reveal className="tracked" delay={(i % 3) * 0.08}><h3>{s.area}</h3><ul>{s.items.split(', ').map((item) => <li key={item}>{item}</li>)}</ul></Reveal></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <Research />
 
         <section className="wrap">
@@ -114,13 +125,12 @@ export function App() {
 
         <section id="about" className="wrap about">
           <Reveal>
-            <h2>What I work with</h2>
-            <dl className="skills">{skills.map((s) => <div key={s.area}><dt>{s.area}</dt><dd>{s.items}</dd></div>)}</dl>
-          </Reveal>
-          <Reveal delay={0.1}>
             <h2>Education</h2>
             <ul className="edu">{education.map((e) => <li key={e.year}><span>{e.year}</span><div><strong>{e.title}</strong><p>{e.place}</p><p>{e.note}</p></div></li>)}</ul>
-            <p>Also certified in Graphic Design, Level 3 (Government ASSET Project). I speak Bangla natively, English at B2 level, and beginner French.</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2>Certificate and languages</h2>
+            <dl className="facts"><div><dt>Certificate</dt><dd>Graphic Design, Level 3 (Government ASSET Project)</dd></div><div><dt>Languages</dt><dd>Bangla (native), English (B2), French (beginner)</dd></div></dl>
           </Reveal>
         </section>
 

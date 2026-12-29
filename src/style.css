@@ -53,6 +53,20 @@ a:hover { color: var(--sign); }
 .links button { font: inherit; color: inherit; background: none; border: 0; padding-inline: 0; cursor: pointer; text-decoration: underline 2px var(--sign); text-underline-offset: .25em; }
 .links button:hover { color: var(--sign); }
 
+/* Each group sits in the same tracking corners as the figure at the top */
+.skills { background: var(--kerb); border-top: 1px solid var(--line); }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.5rem; }
+.skill-grid > li { display: grid; }
+.tracked { --c: var(--sign); --l: 1.5rem; padding: 1.6rem 1.75rem 1.75rem; background:
+  linear-gradient(var(--c) 0 0) 0 0 / var(--l) 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px var(--l),
+  linear-gradient(var(--c) 0 0) 100% 0 / var(--l) 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px var(--l),
+  linear-gradient(var(--c) 0 0) 0 100% / var(--l) 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px var(--l),
+  linear-gradient(var(--c) 0 0) 100% 100% / var(--l) 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px var(--l);
+  background-repeat: no-repeat; }
+.tracked h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+.tracked ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tracked ul li { padding: .3rem .75rem; background: var(--road); border-radius: 4px; }
+
 .research { background: var(--sign); color: var(--road); }
 .research a { text-decoration-color: currentColor; }
 .research a:hover { color: inherit; text-decoration-thickness: 4px; }
@@ -70,12 +84,11 @@ a:hover { color: var(--sign); }
 .more span, .more small { color: var(--soft); font-size: 1rem; }
 
 .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(3rem, 7vw, 7rem); padding-top: 0; }
-.skills div { padding-block: .9rem; border-top: 1px solid var(--line); }
-.skills dt { font-weight: 650; }
-.skills dd, .edu p { margin: 0; color: var(--soft); }
+.facts div { padding-block: .9rem; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 650; }
+.facts dd, .edu p { margin: 0; color: var(--soft); }
 .edu li { display: grid; grid-template-columns: 4rem 1fr; padding-block: .9rem; border-top: 1px solid var(--line); }
 .edu span { color: var(--sign); font-weight: 650; font-variant-numeric: tabular-nums; }
-.edu + p { margin-top: 1.25rem; }
 
 .contact { border-top: 1px solid var(--line); }
 .mail { display: inline-block; font-size: clamp(1.2rem, 4.4vw, 3.4rem); color: var(--sign); text-decoration-thickness: 3px; overflow-wrap: anywhere; }
@@ -91,5 +104,5 @@ footer { display: flex; justify-content: space-between; padding-block: 2rem; col
   .flip .shot { order: 0; }
   .more a { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) { .top { justify-content: flex-start; } .hero { padding-top: 6.5rem; } }
+@media (max-width: 480px) { .top nav { width: 100%; justify-content: space-between; gap: .25rem; font-size: clamp(.875rem, 4.2vw, 1rem); } .top { justify-content: flex-start; } .hero { padding-top: 6.5rem; } }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; } }
