@@ -83,15 +83,15 @@ export function App() {
       <a className="skip" href="#main">Skip to content</a>
       <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <header className="top wrap">
-        <a href="#main" className="mark">Sawon Paul</a>
         <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       </header>
       <main id="main">
         <section className="hero">
           <Walker />
           <div className="wrap">
-            <motion.h1 {...up(0)}>I ship apps, and train models that watch the road.</motion.h1>
-            <motion.p className="lead" {...up(0.12)}>I’m Sawon Paul, a full-stack developer in Dhaka with a background in machine learning and computer vision.</motion.p>
+            <motion.h1 {...up(0)}>Sawon <br />Paul</motion.h1>
+            <motion.p className="tagline" {...up(0.08)}>I ship apps, and train models that watch the road.</motion.p>
+            <motion.p className="lead" {...up(0.12)}>I’m a full-stack developer in Dhaka with a background in machine learning and computer vision.</motion.p>
             <motion.p className="cta" {...up(0.24)}><a className="button" href="#work">See my work</a><a href={github} {...ext}>GitHub</a></motion.p>
           </div>
         </section>
