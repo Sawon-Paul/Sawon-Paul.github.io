@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { Walker } from './Walker'
-import { education, email, featured, github, linkedin, more, pipeline, skills, type Project } from './data'
+import { about, areas, education, email, facts, featured, github, linkedin, more, pipeline, skills, type Area, type Project } from './data'
 
 const ease = [0.2, 0.7, 0.2, 1] as const
 const ext = { target: '_blank', rel: 'noreferrer' }
@@ -11,6 +11,53 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
     <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.7, ease, delay }}>
       {children}
     </motion.div>
+  )
+}
+
+const sections = [['about', 'About'], ['work', 'Work'], ['skills', 'Skills'], ['research', 'Research'], ['contact', 'Contact']] as const
+
+// Stays in view, marks the section being read, and shows the name once the big one has scrolled away
+function Header() {
+  const { scrollY } = useScroll()
+  const [past, setPast] = useState(false)
+  const [current, setCurrent] = useState('')
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const line = innerHeight * 0.45
+    setPast((document.querySelector('h1')?.getBoundingClientRect().bottom ?? 0) < 60)
+    const atEnd = y + innerHeight >= document.documentElement.scrollHeight - 4
+    setCurrent(atEnd ? 'contact' : sections.find(([id]) => {
+      const box = document.getElementById(id)?.getBoundingClientRect()
+      return box && box.top <= line && box.bottom > line
+    })?.[0] ?? '')
+  })
+  return (
+    <header className={past ? 'top past' : 'top'}>
+      <div className="wrap">
+        <a className="name" href="#main">Sawon Paul</a>
+        <nav aria-label="Main">{sections.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={current === id ? 'location' : undefined}>{label}</a>)}</nav>
+      </div>
+    </header>
+  )
+}
+
+const everything = [...featured.map((p) => ({ name: p.name, area: p.area, text: p.kind, tech: p.tech, href: p.links[0].href })), ...more]
+
+function AllProjects() {
+  const [area, setArea] = useState<Area | 'All'>('All')
+  const shown = everything.filter((p) => area === 'All' || p.area === area)
+  return (
+    <div className="all">
+      <Reveal><h2>All projects</h2></Reveal>
+      <div className="filters" role="group" aria-label="Filter projects by type">
+        {(['All', ...areas] as const).map((a) => <button key={a} type="button" aria-pressed={a === area} onClick={() => setArea(a)}>{a}</button>)}
+        <p aria-live="polite">{shown.length} projects</p>
+      </div>
+      <ul className="more">
+        {shown.map((m) => (
+          <motion.li key={m.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}><a href={m.href} {...ext}><strong>{m.name}</strong><span>{m.text}</span><small>{m.tech}</small></a></motion.li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -82,9 +129,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">Skip to content</a>
       <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-      <header className="top wrap">
-        <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-      </header>
+      <Header />
       <main id="main">
         <section className="hero">
           <Walker />
@@ -92,13 +137,19 @@ export function App() {
             <motion.h1 {...up(0)}>Sawon <br />Paul</motion.h1>
             <motion.p className="tagline" {...up(0.08)}>I ship apps, and train models that watch the road.</motion.p>
             <motion.p className="lead" {...up(0.12)}>I’m a full-stack developer in Dhaka with a background in machine learning and computer vision.</motion.p>
-            <motion.p className="cta" {...up(0.24)}><a className="button" href="#work">See my work</a><a href={github} {...ext}>GitHub</a></motion.p>
+            <motion.p className="cta" {...up(0.24)}><a className="button" href="#work">See my work</a><a href={github} {...ext}>GitHub</a><a href={linkedin} {...ext}>LinkedIn</a><a href={`mailto:${email}`}>Email</a></motion.p>
           </div>
+        </section>
+
+        <section id="about" className="wrap about">
+          <Reveal><h2>About me</h2>{about.map((t) => <p key={t}>{t}</p>)}</Reveal>
+          <Reveal delay={0.1}><dl className="numbers">{facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl></Reveal>
         </section>
 
         <section id="work" className="wrap">
           <Reveal><h2>Live now, ready to try</h2></Reveal>
           {featured.map((p, i) => <Work key={p.name} p={p} index={i} />)}
+          <AllProjects />
         </section>
 
         <section id="skills" className="skills">
@@ -114,16 +165,7 @@ export function App() {
 
         <Research />
 
-        <section className="wrap">
-          <Reveal><h2>More projects</h2></Reveal>
-          <ul className="more">
-            {more.map((m) => (
-              <li key={m.name}><a href={m.href} {...ext}><strong>{m.name}</strong><span>{m.text}</span><small>{m.tech}</small></a></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="about" className="wrap about">
+        <section id="education" className="wrap education">
           <Reveal>
             <h2>Education</h2>
             <ul className="edu">{education.map((e) => <li key={e.year}><span>{e.year}</span><div><strong>{e.title}</strong><p>{e.place}</p><p>{e.note}</p></div></li>)}</ul>

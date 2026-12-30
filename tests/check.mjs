@@ -24,6 +24,15 @@ const run = async (name, opts) => {
   const v = await page.evaluate(async () => (await axe.run()).violations.map((x) => `${x.id}: ${x.nodes[0].target}`))
   ok(`${name} accessibility`, !v.length, v.join('; '))
   await page.screenshot({ path: `${out}/${name}-full.png`, fullPage: true })
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  for (const s of ['About', 'Work', 'Skills', 'Research', 'Contact']) {
+    await nav.getByRole('link', { name: s }).click()
+    ok(`${name} menu marks ${s}`, await page.waitForFunction((t) => document.querySelector('nav [aria-current]')?.textContent === t && document.querySelector(`#${t.toLowerCase()}`).getBoundingClientRect().top < innerHeight / 2, s, { timeout: 6000 }).then(() => true, () => false))
+  }
+  for (const [area, n] of [['Web', 5], ['AI and vision', 4], ['Windows', 2], ['All', 11]]) {
+    await page.getByRole('button', { name: area, exact: true }).click(); await page.waitForTimeout(100)
+    ok(`${name} filter ${area}`, (await page.locator('.more li').count()) === n)
+  }
   await page.getByRole('button', { name: 'Copy address' }).click(); await page.waitForTimeout(200)
   ok(`${name} copy button responds`, /copied|blocked/.test(await page.getByRole('status').innerText()))
   ok(`${name} no errors`, !errs.length, errs.join('; ')); await ctx.close()
