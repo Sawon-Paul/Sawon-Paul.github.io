@@ -1,7 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { Stages } from './Stages'
 import { Walker } from './Walker'
-import { about, areas, education, email, facts, featured, github, linkedin, more, pipeline, skills, type Area, type Project } from './data'
+import { about, areas, certificate, education, email, facts, featured, github, languages, linkedin, more, pipeline, skills, type Area, type Project } from './data'
 
 const ease = [0.2, 0.7, 0.2, 1] as const
 const ext = { target: '_blank', rel: 'noreferrer' }
@@ -14,7 +15,7 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
   )
 }
 
-const sections = [['about', 'About'], ['work', 'Work'], ['skills', 'Skills'], ['research', 'Research'], ['contact', 'Contact']] as const
+const sections = [['about', 'About'], ['work', 'Work'], ['research', 'Research'], ['skills', 'Skills'], ['contact', 'Contact']] as const
 
 // Stays in view, marks the section being read, and shows the name once the big one has scrolled away
 function Header() {
@@ -85,21 +86,32 @@ function Work({ p, index }: { p: Project; index: number }) {
 
 function Research() {
   const ref = useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 55%'] })
+  const [stage, setStage] = useState(0)
+  const { scrollY } = useScroll()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 65%'] })
   const grow = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
+  useMotionValueEvent(scrollY, 'change', () => {
+    const reached = [...ref.current!.querySelectorAll('li')].filter((li) => li.getBoundingClientRect().top < innerHeight * 0.65).length
+    setStage(Math.max(0, reached - 1))
+  })
   return (
     <section id="research" className="research">
-      <div className="wrap research-grid">
-        <Reveal>
-          <h2>Teaching a car to guess what a pedestrian does next</h2>
-          <p className="lead">For my undergraduate thesis at BRAC University I led a five-member team studying pedestrian behaviour and trajectory prediction.</p>
-          <p>The figure at the top of this page is a playful version of it: 17 keypoints, a tracked box, and a spread of paths the person might take.</p>
-          <p className="links"><a href={`${github}/Thesis_Pedestrian-Behaviour-Analysis-For-Driving`} {...ext}>Dataset pipeline on GitHub</a></p>
-        </Reveal>
-        <ol ref={ref} className="steps">
-          <motion.span className="rail" style={{ scaleY: grow }} aria-hidden="true" />
-          {pipeline.map((s) => <li key={s.title}><Reveal><h3>{s.title}</h3><p>{s.text}</p></Reveal></li>)}
-        </ol>
+      <div className="wrap">
+        <div className="research-intro">
+          <Reveal><h2>Teaching a car to guess what a pedestrian does next</h2></Reveal>
+          <Reveal delay={0.1}>
+            <p className="lead">For my undergraduate thesis at BRAC University I led a five-member team studying pedestrian behaviour and trajectory prediction.</p>
+            <p>Scroll through the four stages. The drawing shows what each one adds.</p>
+            <p className="links"><a href={`${github}/Thesis_Pedestrian-Behaviour-Analysis-For-Driving`} {...ext}>Dataset pipeline on GitHub</a></p>
+          </Reveal>
+        </div>
+        <div className="research-grid">
+          <div className="stage-frame"><Stages stage={stage} /></div>
+          <ol ref={ref} className="steps">
+            <motion.span className="rail" style={{ scaleY: grow }} aria-hidden="true" />
+            {pipeline.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ol>
+        </div>
       </div>
     </section>
   )
@@ -115,7 +127,7 @@ function Contact() {
       <Reveal>
         <h2>Have something to build?</h2>
         <a className="mail" href={`mailto:${email}`}>{email}</a>
-        <p className="links"><button type="button" onClick={copy}>Copy address</button><a href={linkedin} {...ext}>LinkedIn</a><a href={github} {...ext}>GitHub</a></p>
+        <p className="links"><button type="button" onClick={copy}>Copy address</button><a href="./Sawon_Paul_CV.pdf" download>Download CV</a><a href={linkedin} {...ext}>LinkedIn</a><a href={github} {...ext}>GitHub</a></p>
         <p className="note" role="status">{note}</p>
       </Reveal>
     </section>
@@ -136,8 +148,8 @@ export function App() {
           <div className="wrap">
             <motion.h1 {...up(0)}>Sawon <br />Paul</motion.h1>
             <motion.p className="tagline" {...up(0.08)}>I ship apps, and train models that watch the road.</motion.p>
-            <motion.p className="lead" {...up(0.12)}>I’m a full-stack developer in Dhaka with a background in machine learning and computer vision.</motion.p>
-            <motion.p className="cta" {...up(0.24)}><a className="button" href="#work">See my work</a><a href={github} {...ext}>GitHub</a><a href={linkedin} {...ext}>LinkedIn</a><a href={`mailto:${email}`}>Email</a></motion.p>
+            <motion.p className="lead" {...up(0.12)}>I’m a software and AI/ML engineer in Dhaka. I build full-stack apps and computer vision systems.</motion.p>
+            <motion.p className="cta" {...up(0.24)}><a className="button" href="#work">See my work</a><a className="button plain" href="./Sawon_Paul_CV.pdf" download>Download CV</a><a href={github} {...ext}>GitHub</a><a href={linkedin} {...ext}>LinkedIn</a><a href={`mailto:${email}`}>Email</a></motion.p>
           </div>
         </section>
 
@@ -152,6 +164,8 @@ export function App() {
           <AllProjects />
         </section>
 
+        <Research />
+
         <section id="skills" className="skills">
           <div className="wrap">
             <Reveal><h2>Skills</h2></Reveal>
@@ -163,8 +177,6 @@ export function App() {
           </div>
         </section>
 
-        <Research />
-
         <section id="education" className="wrap education">
           <Reveal>
             <h2>Education</h2>
@@ -172,7 +184,7 @@ export function App() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2>Certificate and languages</h2>
-            <dl className="facts"><div><dt>Certificate</dt><dd>Graphic Design, Level 3 (Government ASSET Project)</dd></div><div><dt>Languages</dt><dd>Bangla (native), English (B2), French (beginner)</dd></div></dl>
+            <dl className="facts"><div><dt>Certificate</dt><dd>{certificate}</dd></div><div><dt>Languages</dt><dd>{languages}</dd></div></dl>
           </Reveal>
         </section>
 

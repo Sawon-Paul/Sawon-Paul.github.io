@@ -20,6 +20,8 @@ const run = async (name, opts) => {
   await page.waitForTimeout(900)
   ok(`${name} no sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   ok(`${name} images load`, await page.evaluate(() => [...document.images].every((i) => i.naturalWidth)))
+  const cv = await page.request.get(new URL(await page.locator('a[download]').first().getAttribute('href'), url).href)
+  ok(`${name} CV downloads`, cv.ok() && (await cv.body()).subarray(0, 5).toString() === '%PDF-')
   await page.evaluate(axe)
   const v = await page.evaluate(async () => (await axe.run()).violations.map((x) => `${x.id}: ${x.nodes[0].target}`))
   ok(`${name} accessibility`, !v.length, v.join('; '))
@@ -29,6 +31,13 @@ const run = async (name, opts) => {
     await nav.getByRole('link', { name: s }).click()
     ok(`${name} menu marks ${s}`, await page.waitForFunction((t) => document.querySelector('nav [aria-current]')?.textContent === t && document.querySelector(`#${t.toLowerCase()}`).getBoundingClientRect().top < innerHeight / 2, s, { timeout: 6000 }).then(() => true, () => false))
   }
+  const seen = new Set()
+  for (const li of await page.locator('.steps li').all()) {
+    await li.evaluate((e) => scrollTo({ top: scrollY + e.getBoundingClientRect().top - innerHeight * 0.55, behavior: 'instant' })); await page.waitForTimeout(700)
+    seen.add(await page.evaluate(() => document.querySelector('.stages').toDataURL()))
+    ok(`${name} drawing stays beside its step`, await li.evaluate((e) => { const a = document.querySelector('.stage-frame').getBoundingClientRect(), b = e.getBoundingClientRect(); return a.top >= 0 && a.bottom <= innerHeight && (a.right <= b.left || a.bottom <= b.top) }))
+  }
+  ok(`${name} drawing changes per step`, seen.size === 4)
   for (const [area, n] of [['Web', 5], ['AI and vision', 4], ['Windows', 2], ['All', 11]]) {
     await page.getByRole('button', { name: area, exact: true }).click(); await page.waitForTimeout(100)
     ok(`${name} filter ${area}`, (await page.locator('.more li').count()) === n)

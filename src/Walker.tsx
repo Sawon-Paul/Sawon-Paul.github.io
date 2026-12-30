@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react'
 
 // Hero animation based on the thesis: a pedestrian drawn as 17 COCO keypoints walks
 // toward the cursor while a fan of possible future paths is drawn ahead of it.
-type P = [number, number]
-const BONES = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16]]
+export type P = [number, number]
+export const BONES = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16]]
 const INK = '239,236,228', SIGN = '255,198,51'
 
 /** Keypoints in body units: x sideways, y up from the ground, total height about 1. */
-function pose(phase: number, stride: number, face: number): P[] {
+export function pose(phase: number, stride: number, face: number): P[] {
   const wide = 0.2 + 0.8 * Math.sqrt(Math.max(0, 1 - face * face))
   const leg = (s: number, ph: number): P[] => {
     const thigh = 0.46 * stride * Math.sin(ph)

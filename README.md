@@ -15,6 +15,8 @@ npm run dev
 
 - All text and projects are in `src/data.ts`.
 - Project screenshots are in `public/projects`.
+- The CV is `public/Sawon_Paul_CV.pdf`. Replace the file to update it, and leave the phone number out.
+- `npm run share` rebuilds the picture shown when the link is shared.
 - Every push to `main` builds and publishes the site.
 
 ## Test it
